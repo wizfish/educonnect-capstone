@@ -53,3 +53,10 @@ Messaging, offline learning, mobile app, all-course support, complex authenticat
 - Fallback: extractive sentence selection with citations when no LLM is configured or the LLM call fails.
 - Evidence gate: refuse when no results exist, or when hybrid search has no BM25 match and semantic similarity is below 0.30.
 - Citation validation checks chunk membership, document ID, page number, exact quote presence, and inline citation markers.
+
+## Step 8 frontend
+
+- Framework: React with Vite.
+- Screens: course selector, grounded-answer mode, search-only mode, citation chips, and retrieved-source panels.
+- Vite development server proxies /api requests to http://127.0.0.1:8000.
+- Frontend supports hybrid, BM25, and semantic search modes.
