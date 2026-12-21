@@ -37,3 +37,10 @@ Messaging, offline learning, mobile app, all-course support, complex authenticat
 - Chunk text is split into 180-word windows with 40-word overlap.
 - Window embeddings are normalized, averaged per chunk, then re-normalized.
 - Stored index files: embeddings.npy, embedding_ids.json, embedding_meta.json.
+
+## Step 5 hybrid retrieval
+
+- Candidate sets: BM25 top 20 and semantic top 20 within the selected course.
+- Fusion method: Reciprocal Rank Fusion with k=60.
+- Candidates are deduplicated by chunk_id and sorted by RRF score.
+- Final result set: top 5 chunks.
