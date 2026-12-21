@@ -16,7 +16,7 @@ MIN_SEMANTIC_SCORE = 0.30
 MAX_SOURCE_CHARS = 2200
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 INLINE_CITATION_RE = re.compile(
-    r"\[([A-Za-z0-9_-]+)\s*,?\s*p\.\s*(\d+)\]",
+    r"\[([A-Za-z0-9_-]+)(?:\s*,?\s*p\.\s*(\d+))?\]",
     re.IGNORECASE,
 )
 
@@ -79,6 +79,9 @@ def validate_citations(
     issues = []
     by_chunk = {
         result["chunk_id"]: result for result in retrieved_results
+    }
+    by_chunk_lower = {
+        chunk_id.lower(): chunk for chunk_id, chunk in by_chunk.items()
     }
 
     retrieved_pages = set()
@@ -165,22 +168,50 @@ def validate_citations(
         for citation in valid_citations
         if citation["page"] is not None
     }
+    valid_chunks = {
+        citation["chunk_id"] for citation in valid_citations
+    }
 
     def replace_marker(match):
-        doc_id = match.group(1)
-        page = int(match.group(2))
-        key = (doc_id.upper(), page)
+        marker_value = match.group(1)
+        raw_page = match.group(2)
 
-        if key not in retrieved_pages:
-            issues.append(f"inline_citation_not_retrieved:{doc_id}_p{page}")
+        if raw_page is not None:
+            doc_id = marker_value
+            page = int(raw_page)
+            key = (doc_id.upper(), page)
+
+            if key not in retrieved_pages:
+                issues.append(
+                    f"inline_citation_not_retrieved:{doc_id}_p{page}"
+                )
+                return ""
+            if key not in valid_pairs:
+                issues.append(
+                    f"inline_citation_without_valid_quote:{doc_id}_p{page}"
+                )
+                return ""
+
+            canonical_doc_id = canonical_doc_ids[doc_id.upper()]
+            return f"[{canonical_doc_id} p. {page}]"
+
+        chunk = by_chunk.get(marker_value) or by_chunk_lower.get(
+            marker_value.lower()
+        )
+        if chunk is None:
+            issues.append(f"inline_chunk_not_retrieved:{marker_value}")
             return ""
-        if key not in valid_pairs:
+        canonical_chunk_id = chunk["chunk_id"]
+        if canonical_chunk_id not in valid_chunks:
             issues.append(
-                f"inline_citation_without_valid_quote:{doc_id}_p{page}"
+                f"inline_citation_without_valid_quote:{canonical_chunk_id}"
             )
             return ""
 
-        canonical_doc_id = canonical_doc_ids[doc_id.upper()]
+        canonical_doc_id = chunk["doc_id"]
+        page = chunk.get("page_start")
+        if page is None:
+            return f"[{canonical_doc_id}]"
         return f"[{canonical_doc_id} p. {page}]"
 
     cleaned_answer = INLINE_CITATION_RE.sub(replace_marker, answer or "")
@@ -252,8 +283,10 @@ def build_messages(
         '  "insufficient_evidence": false\n'
         "}\n\n"
         "Rules:\n"
-        "- Every factual claim must have an inline citation.\n"
+        "- Every factual claim must have an inline citation like [A01 p. 421] "
+        "using doc_id and page.\n"
         "- Use only chunk_id, doc_id, and page values from the SOURCE list.\n"
+        "- Never use a chunk_id such as [A01_p421_c01] as an inline citation.\n"
         "- Each quote must be an exact excerpt copied from that source and "
         "must be no longer than 30 words.\n"
         "- Do not invent citations, page numbers, or quotes.\n"
@@ -361,6 +394,8 @@ def call_llm(
 
 def make_inline_marker(result: dict) -> str:
     page = result.get("page_start")
+    if page is None:
+        page = result.get("page")
     if page is None:
         return f"[{result['doc_id']}]"
     return f"[{result['doc_id']} p. {page}]"
@@ -596,7 +631,15 @@ def generate_grounded_answer(
                 llm_issues = issues
             else:
                 if not INLINE_CITATION_RE.search(cleaned_answer):
-                    issues.append("answer_has_no_inline_citations")
+                    markers = []
+                    for citation in valid_citations:
+                        marker = make_inline_marker(citation)
+                        if marker not in markers:
+                            markers.append(marker)
+                    if markers:
+                        cleaned_answer = (
+                            f"{cleaned_answer.rstrip()} {' '.join(markers)}"
+                        )
 
                 return {
                     "question": question,

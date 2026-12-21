@@ -65,8 +65,12 @@ def mean(values: list[float]) -> float:
     return statistics.fmean(values) if values else 0.0
 
 
-def to_float(value: str) -> float | None:
-    text = (value or '').strip()
+def to_float(value) -> float | None:
+    if value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    text = str(value).strip()
     if not text:
         return None
     try:
@@ -242,7 +246,7 @@ def main() -> None:
     parser.add_argument(
         '--retry-fallbacks',
         action='store_true',
-        help='With --resume, call the API again for extractive fallback rows',
+        help='With --resume, retry fallback rows and invalid-citation rows',
     )
     args = parser.parse_args()
 
@@ -296,7 +300,12 @@ def main() -> None:
             if question_id in completed_ids:
                 previous = rows_by_id[question_id]
                 previous_method = str(previous.get('generation_method', '')).lower()
-                if not args.retry_fallbacks or previous_method.startswith('llm'):
+                previous_valid = str(
+                    previous.get('citations_valid', '')
+                ).strip().lower() in {'true', '1', 'yes'}
+                if not args.retry_fallbacks or (
+                    previous_method.startswith('llm') and previous_valid
+                ):
                     print(f'[{index}/{len(questions)}] skip {question_id} (resume)')
                     continue
 
