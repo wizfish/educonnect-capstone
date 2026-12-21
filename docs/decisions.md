@@ -1,9 +1,15 @@
 # EduConnect Decisions
 
-## Courses
+## Courses and corpus
 
-- Course A: [fill after confirmation]
-- Course B: [fill after confirmation]
+- Course A: SE101 - Software Engineering
+  - Document: Software Engineering: A Practitioner's Approach (9th ed.)
+  - File: SE101_Pressman_Software_Engineering.pdf
+  - Pages: 705
+- Course B: HIST102 - History of Ethiopia and the Horn
+  - Document: History Module (Revised)
+  - File: HIST102_History_of_Ethiopia_and_the_Horn.pdf
+  - Pages: 187
 
 ## Technical decisions
 
@@ -13,8 +19,21 @@
 - Embedding model: sentence-transformers/all-MiniLM-L6-v2
 - Retrieval modes: BM25, semantic, hybrid RRF
 - LLM provider/model: [fill before Step 6]
-- Evaluation unit: page or slide
+- Evaluation unit: page
 
 ## Non-goals
 
 Messaging, offline learning, mobile app, all-course support, complex authentication, analytics dashboards.
+
+## Open questions
+
+- Exact deadline and rubric
+- Advisor/reviewer assignment
+- Written approval for the two source documents
+
+## Step 4 semantic retrieval
+
+- Model: sentence-transformers/all-MiniLM-L6-v2
+- Chunk text is split into 180-word windows with 40-word overlap.
+- Window embeddings are normalized, averaged per chunk, then re-normalized.
+- Stored index files: embeddings.npy, embedding_ids.json, embedding_meta.json.
