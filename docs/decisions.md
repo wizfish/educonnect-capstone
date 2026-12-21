@@ -44,3 +44,12 @@ Messaging, offline learning, mobile app, all-course support, complex authenticat
 - Fusion method: Reciprocal Rank Fusion with k=60.
 - Candidates are deduplicated by chunk_id and sorted by RRF score.
 - Final result set: top 5 chunks.
+
+## Step 6 grounded RAG
+
+- Retrieval mode used for answering: hybrid RRF.
+- LLM: OpenAI-compatible chat completions endpoint configured through .env.
+- Active Groq model: openai/gpt-oss-20b.
+- Fallback: extractive sentence selection with citations when no LLM is configured or the LLM call fails.
+- Evidence gate: refuse when no results exist, or when hybrid search has no BM25 match and semantic similarity is below 0.30.
+- Citation validation checks chunk membership, document ID, page number, exact quote presence, and inline citation markers.
