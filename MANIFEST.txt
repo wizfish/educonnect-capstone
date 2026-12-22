@@ -1,0 +1,47 @@
+EduConnect Submission Manifest
+==============================
+
+Project: EduConnect: A Course-Specific Academic Resource Retrieval and
+Question-Answering System Using Hybrid Search and RAG
+Author: Fitsum Kurabachew
+Institution: Adama Science and Technology University
+Department: Software Engineering
+Prepared: December 2026
+
+Primary deliverables
+--------------------
+report/EduConnect_Final_Report_Draft.pdf
+report/EduConnect_Final_Report_Draft.docx
+report/assets/architecture.png
+report/assets/data_pipeline.png
+report/assets/retrieval_metrics.png
+report/assets/retrieval_latency.png
+report/assets/rag_quality.png
+demo/EduConnect_Presentation_Draft.pptx
+demo/README.md
+docs/submission_checklist.md
+MANIFEST.txt
+
+Verified project evidence
+-------------------------
+- Corpus: 2 course PDFs and 912 page-preserving chunks.
+- Evaluation set: 40 student-authored questions, 20 per course.
+- Retrieval comparison: BM25, semantic, and hybrid RRF.
+- Hybrid vs BM25: Recall@5 +3.75 percentage points; MRR +8.04 points.
+- RAG: 0.950 automatic citation validity; 0.750 manual citation accuracy.
+- API verification: 11/11 smoke checks passed.
+- Frontend: production build completed successfully.
+
+Required review items before final submission
+---------------------------------------------
+1. Replace [Advisor Name] on the report title page.
+2. Obtain lecturer review of source-material approval and question labels.
+3. Treat all evaluation labels and manual scores as provisional.
+4. Disclose that 38/40 saved RAG answers used extractive fallback because
+   Groq returned HTTP 429 rate limits; only 2/40 used the LLM.
+5. Optionally add live UI screenshots and a short demo video.
+
+Never distribute
+----------------
+.env, API keys, .venv, node_modules, __pycache__, local database copies,
+and any credentials.
