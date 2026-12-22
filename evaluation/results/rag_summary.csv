@@ -1,4 +1,4 @@
 scope,course_id,questions,refusal_rate,citations_valid_rate,citation_gold_page_hit_rate,mean_citation_count,latency_p50_ms,latency_p95_ms,manual_correctness_n,manual_correctness_mean,manual_correctness_ge1_rate,manual_correctness_full_rate,manual_citation_accuracy_n,manual_citation_accuracy_mean,generation_methods,llm_models
-all,ALL,40,0.0,0.95,0.825,2.95,567.23,1571.06,0,,,,0,,extractive_fallback:38;llm:2,:38;openai/gpt-oss-20b:2
-course,HIST102,20,0.0,1.0,0.85,3.0,551.75,591.35,0,,,,0,,extractive_fallback:20,:20
-course,SE101,20,0.0,0.9,0.8,2.9,595.49,1911.76,0,,,,0,,extractive_fallback:18;llm:2,:18;openai/gpt-oss-20b:2
+all,ALL,40,0.0,0.95,0.825,2.95,567.23,1571.06,40,1.225,0.825,0.4,40,0.75,extractive_fallback:38;llm:2,:38;openai/gpt-oss-20b:2
+course,HIST102,20,0.0,1.0,0.85,3.0,551.75,591.35,20,1.25,0.8,0.45,20,0.75,extractive_fallback:20,:20
+course,SE101,20,0.0,0.9,0.8,2.9,595.49,1911.76,20,1.2,0.85,0.35,20,0.75,extractive_fallback:18;llm:2,:18;openai/gpt-oss-20b:2
