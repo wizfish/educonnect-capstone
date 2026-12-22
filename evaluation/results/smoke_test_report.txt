@@ -1,0 +1,18 @@
+EduConnect API Smoke Test
+API URL: http://127.0.0.1:8000
+Checks: 11
+Passed: 11
+Failed: 0
+Elapsed seconds: 3.80
+
+[PASS] health endpoint: status=200, courses=['HIST102', 'SE101']
+[PASS] course list: status=200, count=2
+[PASS] SE101 documents: status=200, count=1
+[PASS] HIST102 documents: status=200, count=1
+[PASS] SE101 hybrid search: status=200, results=5, unique=5
+[PASS] SE101 BM25 search: status=200
+[PASS] HIST102 semantic search isolation: status=200, results=5
+[PASS] unknown course error: status=404
+[PASS] invalid mode error: status=422
+[PASS] SE101 grounded answer: status=200, method=extractive_fallback
+[PASS] HIST102 grounded answer: status=200, method=llm
