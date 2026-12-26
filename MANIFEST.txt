@@ -20,6 +20,9 @@ report/assets/rag_quality.png
 demo/EduConnect_Presentation_Draft.pptx
 demo/README.md
 docs/submission_checklist.md
+evaluation/evaluate_rrf_ablation.py
+evaluation/results/rrf_ablation_results.csv
+evaluation/results/rrf_ablation_summary.csv
 MANIFEST.txt
 
 Verified project evidence
@@ -28,7 +31,11 @@ Verified project evidence
 - Evaluation set: 40 student-authored questions, 20 per course.
 - Retrieval comparison: BM25, semantic, and hybrid RRF.
 - Hybrid vs BM25: Recall@5 +3.75 percentage points; MRR +8.04 points.
+- RRF sensitivity: Precision@5 and Recall@5 unchanged from k = 1 to 200;
+  MRR is 0.7229 from k = 10 onward, with small drops only at k = 1 and 5.
 - RAG: 0.950 automatic citation validity; 0.750 manual citation accuracy.
+- UI: source-review status is shown as pending lecturer approval; the layout
+  includes tablet and phone responsive breakpoints.
 - API verification: 11/11 smoke checks passed.
 - Frontend: production build completed successfully.
 

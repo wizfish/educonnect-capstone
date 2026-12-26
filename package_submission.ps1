@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $resolvedProject = (Resolve-Path -LiteralPath $ProjectDir).Path
 $stage = Join-Path $env:TEMP ('EduConnect_Submission_' + [guid]::NewGuid().ToString('N'))
-$items = @('report', 'demo', 'docs', 'MANIFEST.txt', 'README.md')
+$items = @('report', 'demo', 'docs', 'evaluation', 'MANIFEST.txt', 'README.md')
 
 New-Item -ItemType Directory -Path $stage | Out-Null
 

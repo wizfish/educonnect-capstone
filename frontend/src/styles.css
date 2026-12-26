@@ -180,6 +180,25 @@ select:focus, textarea:focus {
   font-size: 0.8rem;
   font-weight: 600;
 }
+.course-info .review-status {
+  border: 1px solid transparent;
+  font-weight: 800;
+}
+.course-info .review-status.pending {
+  border-color: #efd39e;
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.course-info .review-status.approved {
+  border-color: #b7ddd8;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+.course-info .review-status.neutral {
+  border-color: #c7d7fb;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
 
 .question-form { display: grid; gap: 12px; margin-top: 14px; }
 .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -397,12 +416,38 @@ select:focus, textarea:focus {
 .empty-state p { max-width: 620px; margin: 0 auto; color: var(--muted); line-height: 1.6; }
 .footer-note { margin-top: 28px; color: var(--muted); font-size: 0.82rem; line-height: 1.55; text-align: center; }
 
+@media (max-width: 900px) {
+  .field-row { grid-template-columns: 1fr; }
+  .mode-block .segmented-control { width: 100%; }
+  .mode-block .segmented-control button { flex: 1; }
+}
+
 @media (max-width: 760px) {
   .app-shell { width: min(100% - 20px, 1120px); padding-top: 20px; }
   .hero, .answer-header, .form-footer, .search-summary { align-items: stretch; flex-direction: column; }
   .hero-badge { align-self: flex-start; }
-  .field-row { grid-template-columns: 1fr; }
   .badge-row { justify-content: flex-start; }
   .primary-button { width: 100%; }
-  .retrieval-mode-row { align-items: flex-start; flex-direction: column; }
+  .control-panel, .answer-card, .source-card { padding: 16px; }
+  .search-summary { padding: 14px 16px; }
+  .retrieval-mode-row { align-items: stretch; flex-direction: column; }
+  .retrieval-mode-row .segmented-control { width: 100%; }
+  .segmented-control button { flex: 1; min-width: 0; padding: 0 10px; }
+  .course-info { align-items: flex-start; }
+  .course-info span { max-width: 100%; overflow-wrap: anywhere; }
+  .source-topline { flex-wrap: wrap; }
+  .source-score { margin-left: 0; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .suggestions { align-items: flex-start; }
+  .citation-chip { max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+  .answer-text, .source-excerpt, .source-full, .selected-quote { overflow-wrap: anywhere; }
+  .empty-state { padding: 24px 16px; }
+}
+
+@media (max-width: 480px) {
+  .app-shell { width: calc(100% - 16px); padding-bottom: 32px; }
+  .control-panel, .answer-card, .source-card { border-radius: 14px; }
+  .segmented-control button { padding: 0 6px; font-size: 0.82rem; }
+  .hero h1 { font-size: clamp(2rem, 14vw, 2.7rem); }
+  .suggestions button { width: 100%; text-align: left; }
 }

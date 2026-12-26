@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 
 async function apiFetch(path, options = {}) {
   const response = await fetch(path, {
@@ -90,6 +90,40 @@ const SUGGESTIONS = {
   ],
 };
 
+function getDocumentReviewStatus(documents) {
+  if (!documents.length) return null;
+
+  const pending = documents.some((document) => {
+    const value = (document.approved_by || '').trim().toLowerCase();
+    return !value || value === 'pending';
+  });
+  if (pending) {
+    return {
+      label: 'Source review: pending lecturer approval',
+      tone: 'pending',
+    };
+  }
+
+  const reviewers = [
+    ...new Set(
+      documents
+        .map((document) => (document.approved_by || '').trim())
+        .filter(Boolean)
+    ),
+  ];
+  if (
+    reviewers.length > 0 &&
+    reviewers.every((value) => ['approved', 'yes'].includes(value.toLowerCase()))
+  ) {
+    return { label: 'Source review: lecturer approved', tone: 'approved' };
+  }
+
+  return {
+    label: `Source review: ${reviewers.join(', ') || 'status unavailable'}`,
+    tone: 'neutral',
+  };
+}
+
 export default function App() {
   const [courses, setCourses] = useState([]);
   const [courseId, setCourseId] = useState("");
@@ -158,6 +192,10 @@ export default function App() {
   const selectedCourse = useMemo(
     () => courses.find((course) => course.course_id === courseId),
     [courses, courseId]
+  );
+  const reviewStatus = useMemo(
+    () => getDocumentReviewStatus(documents),
+    [documents]
   );
 
   const sources = answerResult?.sources || searchResult?.results || [];
@@ -240,8 +278,7 @@ export default function App() {
           <div className="eyebrow">Course-Specific Academic Assistant</div>
           <h1>EduConnect</h1>
           <p className="hero-subtitle">
-            Hybrid retrieval and citation-checked answers from approved
-            course materials.
+            Hybrid retrieval and citation-checked answers from indexed course materials.
           </p>
         </div>
         <div className="hero-badge">Hybrid RRF + RAG</div>
@@ -323,6 +360,11 @@ export default function App() {
             {documents[0] && (
               <span>
                 Source: {documents[0].title} ({documents[0].page_count} pages)
+              </span>
+            )}
+            {reviewStatus && (
+              <span className={`review-status ${reviewStatus.tone}`}>
+                {reviewStatus.label}
               </span>
             )}
           </div>
@@ -521,7 +563,7 @@ export default function App() {
 
         {!loading && !answerResult && !searchResult && !error && (
           <section className="empty-state">
-            <h2>Ask from your approved course materials</h2>
+            <h2>Ask from your course materials</h2>
             <p>
               Select a course, ask a question, and EduConnect will retrieve
               relevant passages with hybrid search and produce a cited answer.
@@ -531,10 +573,11 @@ export default function App() {
       </main>
 
       <footer className="footer-note">
-        EduConnect indexes only the approved materials for the selected
+        EduConnect indexes only the uploaded and indexed materials for the selected
         course. It is an academic retrieval and question-answering
         prototype, not a general chatbot.
       </footer>
     </div>
   );
 }
+

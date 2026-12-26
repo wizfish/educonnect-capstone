@@ -34,12 +34,13 @@ Expected result: 11/11 checks pass and the report is written to
 ## Suggested live flow (3-5 minutes)
 
 1. Show the course selector and explain course isolation.
-2. Select `SE101 - Software Engineering`.
-3. Ask: `What is project velocity in Extreme Programming?`
-4. Show the answer, citation `[A01 p. 80]`, source preview, and timing.
-5. Switch to search comparison mode and compare BM25, semantic, and hybrid RRF.
-6. Select `HIST102` and show that retrieval remains course-scoped.
-7. Show `GET /api/health` or mention the 11/11 smoke-test result.
+2. Point out the `Source review: pending lecturer approval` badge.
+3. Select `SE101 - Software Engineering`.
+4. Ask: `What is project velocity in Extreme Programming?`
+5. Show the answer, citation `[A01 p. 80]`, source preview, and timing.
+6. Switch to search comparison mode and compare BM25, semantic, and hybrid RRF.
+7. Select `HIST102` and show that retrieval remains course-scoped.
+8. Show `GET /api/health` or mention the 11/11 smoke-test result.
 
 ## Verified example to discuss
 
@@ -66,6 +67,10 @@ Question ID: `SE101-Q09`
 - Manual correctness and citation scores are single-review, assistant-assisted rubric judgments.
 - The saved RAG run contains 38 extractive-fallback answers and only 2 LLM answers because Groq returned HTTP 429 rate limits.
 - The prototype is local, has no production authentication, and has not been load-tested.
+
+## RRF sensitivity takeaway
+
+The ablation over `k = 1, 5, 10, 30, 60, 100, 200` found that Precision@5 and Recall@5 were unchanged. MRR was lower only at `k = 1` (`0.7092`) and `k = 5` (`0.7146`), then remained `0.7229` from `k = 10` onward. The default `k = 60` is on this stable plateau; latency variation was non-monotonic and treated as measurement noise.
 
 ## Optional recording checklist
 
