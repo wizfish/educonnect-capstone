@@ -5,7 +5,7 @@
 - [ ] Confirm the title page, department, date, and author are correct.
 - [ ] Read Sections 7 and 8 and keep the provisional-review caveats unchanged.
 - [ ] Confirm Section 7.4, Table 7, and the RRF k sensitivity discussion are present.
-- [ ] Confirm the PDF still has 12 pages after any manual edits.
+- [ ] Confirm the PDF still has 13 pages after any manual edits.
 - [ ] Export a fresh PDF from Word if you edit the DOCX.
 
 ## 2. Presentation
@@ -25,6 +25,7 @@
 - [ ] Resize the page at 375px, 768px, and 1440px widths and check for horizontal scrolling.
 - [ ] Use `SE101-Q04` as the verified success example.
 - [ ] Be ready to explain the `SE101-Q09` wrong-page failure.
+- [ ] Do not promise out-of-scope refusal; explain the extractive-gate limitation if asked.
 - [ ] If time allows, add screenshots or a short MP4 demo.
 
 ## 4. Evidence consistency

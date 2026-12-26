@@ -488,7 +488,7 @@ def build_refusal(
         "course_id": course_id,
         "retrieval_mode": retrieval_mode,
         "answer": (
-            "I could not find enough evidence in the approved materials for "
+            'I could not find enough evidence in the indexed course materials for '
             f"{course_id} to answer this question."
         ),
         "citations": [],

@@ -67,6 +67,7 @@ Question ID: `SE101-Q09`
 - Manual correctness and citation scores are single-review, assistant-assisted rubric judgments.
 - The saved RAG run contains 38 extractive-fallback answers and only 2 LLM answers because Groq returned HTTP 429 rate limits.
 - The prototype is local, has no production authentication, and has not been load-tested.
+- Out-of-scope refusal is not yet reliable in extractive-only mode: three exploratory prompts returned irrelevant passages because zero-score BM25 candidates passed the gate. Do not demonstrate an unanswerable question as a guaranteed refusal.
 
 ## RRF sensitivity takeaway
 

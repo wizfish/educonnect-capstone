@@ -4,12 +4,13 @@
 
 - `questions.csv`: 40 draft questions (20 SE101 and 20 HIST102), each with a gold answer, source document, and gold page(s).
 - `evaluate_retrieval.py`: compares BM25, semantic, and hybrid RRF retrieval at top-k = 5.
+- `evaluate_rrf_ablation.py`: evaluates hybrid retrieval sensitivity to RRF k values from 1 to 200.
 - `evaluate_rag.py`: calls the running `/api/ask` endpoint, stores answers/citations/latency, and creates a summary.
 - `results/`: created automatically by the scripts.
 
 ## Important review status
 
-The questions are student-authored from the two approved documents and are marked `student-authored; lecturer review pending`. Do not describe them as lecturer-reviewed unless a lecturer or advisor has actually reviewed them.
+The questions are student-authored from the two selected course documents (formal source approval is pending) and are marked `student-authored; lecturer review pending`. Do not describe them as lecturer-reviewed unless a lecturer or advisor has actually reviewed them.
 
 ## Retrieval metrics (page-level)
 
@@ -37,6 +38,12 @@ Set-Location 'C:\Users\HP\OneDrive\Desktop\educonnect'
 .\.venv\Scripts\Activate.ps1
 $env:PYTHONPATH = '.\backend'
 python .\evaluation\evaluate_retrieval.py
+```
+
+Run the RRF sensitivity analysis:
+
+```powershell
+python .\evaluation\evaluate_rrf_ablation.py
 ```
 
 Run RAG evaluation while the backend is running in another terminal:

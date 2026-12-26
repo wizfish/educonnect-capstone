@@ -6,7 +6,7 @@ Author: Fitsum Kurabachew, Adama Science and Technology University.
 
 ## Scope
 
-The system currently covers two approved courses:
+The system currently covers two selected courses (formal source approval is still pending):
 
 - `SE101`: Software Engineering, using Software Engineering: A Practitioner's Approach.
 - `HIST102`: History of Ethiopia and the Horn, using the revised History module.
@@ -15,7 +15,7 @@ The corpus contains 2 documents and 912 stored chunks.
 
 ## Features
 
-- Course-scoped search over lecturer-approved materials.
+- Course-scoped search over indexed course materials, with source-review status shown in the interface.
 - BM25 keyword retrieval baseline.
 - Semantic retrieval using `sentence-transformers/all-MiniLM-L6-v2`.
 - Hybrid retrieval using Reciprocal Rank Fusion with `k = 60`.

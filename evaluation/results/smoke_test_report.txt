@@ -3,7 +3,7 @@ API URL: http://127.0.0.1:8000
 Checks: 11
 Passed: 11
 Failed: 0
-Elapsed seconds: 3.80
+Elapsed seconds: 4.69
 
 [PASS] health endpoint: status=200, courses=['HIST102', 'SE101']
 [PASS] course list: status=200, count=2

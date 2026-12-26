@@ -46,7 +46,9 @@ Required review items before final submission
 3. Treat all evaluation labels and manual scores as provisional.
 4. Disclose that 38/40 saved RAG answers used extractive fallback because
    Groq returned HTTP 429 rate limits; only 2/40 used the LLM.
-5. Optionally add live UI screenshots and a short demo video.
+5. Do not promise out-of-scope refusal; exploratory extractive-only prompts
+   returned irrelevant passages because zero-score BM25 candidates passed the gate.
+6. Optionally add live UI screenshots and a short demo video.
 
 Never distribute
 ----------------

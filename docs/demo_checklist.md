@@ -24,7 +24,7 @@ Open `http://localhost:5173`.
 
 - `GET /api/health` returns `SE101` and `HIST102`.
 - Both courses appear in the course selector.
-- Document lists show the approved source document for each course.
+- Document lists show source metadata and the pending lecturer-approval status.
 - `npm run build` succeeds without errors.
 - Backend startup loads the embedding model and completes startup.
 - Do not expose `.env` or the API key during the demo or screenshots.
@@ -39,7 +39,7 @@ Open `http://localhost:5173`.
 6. Select `HIST102`.
 7. Ask: `Describe the Gadaa system's period and generation cycle.`
 8. Confirm that the answer cites the history document and page 84.
-9. Ask one question without enough evidence and confirm that the system refuses instead of inventing an answer.
+9. Do not present an unanswerable question as a guaranteed refusal: exploratory extractive-only checks returned irrelevant passages for out-of-scope prompts. Explain this calibrated-gate limitation if asked.
 
 ## Useful test questions
 

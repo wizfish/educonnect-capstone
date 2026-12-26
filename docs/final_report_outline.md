@@ -11,7 +11,7 @@ Summarize the problem, the two-course scope, the hybrid retrieval and RAG method
 ## 3. Introduction
 
 - Students spend too much time searching large course PDFs.
-- General-purpose chatbots are not restricted to lecturer-approved materials.
+- General-purpose chatbots are not restricted to the selected course materials.
 - EduConnect answers course-specific questions with evidence and citations.
 - Scope: `SE101` and `HIST102` only.
 - Non-goals: messaging, offline learning, all-course support, and complex authentication.
