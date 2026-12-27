@@ -1,8 +1,10 @@
 # EduConnect Submission Checklist
 
 ## 1. Final report
-- [ ] Open `report/EduConnect_Final_Report_Draft.docx` and replace `[Advisor Name]`.
-- [ ] Confirm the title page, department, date, and author are correct.
+- [ ] Confirm the title page has the ASTU logo, school/department/program hierarchy, Section 1, all seven member names and IDs, and the date.
+- [ ] Confirm `report/assets/astu_logo.png` exists before the final build and rebuild the report so the logo is embedded.
+- [ ] Verify the first member ID exactly as supplied (`UGR/34398/16`).
+- [ ] Confirm no advisor line appears on the title page.
 - [ ] Read Sections 7 and 8 and keep the provisional-review caveats unchanged.
 - [ ] Confirm Section 7.4, Table 7, and the RRF k sensitivity discussion are present.
 - [ ] Confirm the PDF still has 13 pages after any manual edits.
@@ -10,7 +12,7 @@
 
 ## 2. Presentation
 - [ ] Open `demo/EduConnect_Presentation_Draft.pptx` and read the speaker notes.
-- [ ] Confirm there are 9 slides and the title page shows your name.
+- [ ] Confirm there are 9 slides and the opening title slide shows the presenter name.
 - [ ] Mention that RRF MRR dipped only at k = 1 and k = 5 and was stable from k = 10 to k = 200.
 - [ ] Do not claim lecturer approval or lecturer-reviewed questions.
 - [ ] State that 38/40 saved RAG answers used extractive fallback because of Groq HTTP 429 limits.

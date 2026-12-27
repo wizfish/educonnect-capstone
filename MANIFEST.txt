@@ -3,9 +3,12 @@ EduConnect Submission Manifest
 
 Project: EduConnect: A Course-Specific Academic Resource Retrieval and
 Question-Answering System Using Hybrid Search and RAG
-Author: Fitsum Kurabachew
+Group: Section 1 (7 members; names and IDs appear on the report cover)
+Representative: Fitsum Kurabachew
 Institution: Adama Science and Technology University
-Department: Software Engineering
+School: School of Electrical Engineering and Computing
+Department: Department of Computer Science and Engineering
+Program: Software Engineering
 Prepared: December 2026
 
 Primary deliverables
@@ -41,14 +44,16 @@ Verified project evidence
 
 Required review items before final submission
 ---------------------------------------------
-1. Replace [Advisor Name] on the report title page.
+1. Save the official ASTU logo as report/assets/astu_logo.png and rebuild the
+   report; the cover automatically embeds the logo when the file exists.
 2. Obtain lecturer review of source-material approval and question labels.
 3. Treat all evaluation labels and manual scores as provisional.
 4. Disclose that 38/40 saved RAG answers used extractive fallback because
    Groq returned HTTP 429 rate limits; only 2/40 used the LLM.
 5. Do not promise out-of-scope refusal; exploratory extractive-only prompts
    returned irrelevant passages because zero-score BM25 candidates passed the gate.
-6. Optionally add live UI screenshots and a short demo video.
+6. Verify the first member ID on the report cover (UGR/34398/16).
+7. Optionally add live UI screenshots and a short demo video.
 
 Never distribute
 ----------------
