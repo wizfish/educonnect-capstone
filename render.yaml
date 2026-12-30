@@ -2,6 +2,7 @@ services:
   - type: web
     name: educonnect
     runtime: docker
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     autoDeploy: true
