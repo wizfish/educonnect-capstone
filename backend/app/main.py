@@ -1,9 +1,13 @@
+import os
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.db import connect, log_query
@@ -64,12 +68,22 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+def get_allowed_origins() -> list[str]:
+    origins = [
+        'http://localhost:5173',
+        'http://127.0.0.1:5173',
+    ]
+    extra = os.getenv('CORS_ORIGINS', '')
+    for origin in extra.split(','):
+        cleaned = origin.strip().rstrip('/')
+        if cleaned and cleaned not in origins:
+            origins.append(cleaned)
+    return origins
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=get_allowed_origins(),
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -289,3 +303,37 @@ def ask(payload: AskRequest, request: Request) -> dict:
         conn.close()
 
     return result
+
+
+FRONTEND_DIST = Path(__file__).resolve().parents[2] / 'frontend' / 'dist'
+
+if FRONTEND_DIST.is_dir():
+    assets_dir = FRONTEND_DIST / 'assets'
+    if assets_dir.is_dir():
+        app.mount(
+            '/assets',
+            StaticFiles(directory=str(assets_dir)),
+            name='frontend-assets',
+        )
+
+    @app.get('/', include_in_schema=False)
+    def serve_frontend_root():
+        return FileResponse(str(FRONTEND_DIST / 'index.html'))
+
+    @app.get('/{requested_path:path}', include_in_schema=False)
+    def serve_frontend_path(requested_path: str):
+        if requested_path.startswith('api/'):
+            raise HTTPException(status_code=404, detail='Not Found')
+
+        frontend_root = FRONTEND_DIST.resolve()
+        candidate = (frontend_root / requested_path).resolve()
+        try:
+            candidate.relative_to(frontend_root)
+        except ValueError:
+            raise HTTPException(status_code=404, detail='Not Found')
+
+        if candidate.is_file():
+            return FileResponse(str(candidate))
+        if candidate.suffix:
+            raise HTTPException(status_code=404, detail='Not Found')
+        return FileResponse(str(frontend_root / 'index.html'))

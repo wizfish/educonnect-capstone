@@ -1,0 +1,11 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dim": 384,
+  "chunk_count": 912,
+  "window_count": 2844,
+  "window_words": 180,
+  "window_overlap_words": 40,
+  "normalized": true,
+  "aggregation": "mean of normalized window embeddings, then re-normalized",
+  "created_at": "2026-12-21T15:55:52.870485+00:00"
+}
